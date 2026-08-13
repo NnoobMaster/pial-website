@@ -1,0 +1,266 @@
+<?php
+include "includes/common_front.php";
+
+$fileNAME = basename($_SERVER['SCRIPT_FILENAME']);
+
+if(isset($_GET['id']))
+{
+	$txtprodid = $_GET['id'];
+	
+}
+else
+{
+	header("location: index.php");
+	exit;
+}
+
+
+?>
+
+<!DOCTYPE HTML>
+<html>
+	<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Premier Irrigation Adritec Private Limited</title>
+    <?php include("_tag-manager-head.php");?> 
+	<!-- Getting the Seo for the page -->
+    <?php echo GetSEOFromTable('Product', 'iProdID', $txtprodid, 'product', SITE_ADDRESS.$fileNAME.'?id='.$txtprodid); ?> 
+    <!--  -->
+    <?php include("_head-include.php");?> 
+</head>
+<body>
+	<?php include("_tag-manager-body.php");?> 
+	<div id="page">
+    	<!--header-->
+    	<?php include("_header.php");?> 
+    	
+    	<?php 
+			$q = "select * from product where cStatus='A' and iProdID=".$txtprodid;
+			$r = sql_query($q, 'PROD_DETAIL.72');
+
+			$o = sql_fetch_object($r);
+			$prod_id = $o->iProdID;
+			$cat_id = $o->iCatID;
+			$sol_id = $o->iSID;
+			$prod_name =  db_output($o->vName);
+			$prod_desc = db_output($o->vDesc);
+			//---------
+			$prod_application = db_output2($o->vApplication);
+			$prod_feat = db_output2($o->vKeyFeatures);
+			$prod_attr = db_output2($o->vAttributes);
+			$prod_spec = db_output2($o->vSpec);
+			$prod_other = db_output2($o->vOtherSpec);
+			$prod_techspec = db_output2($o->vTechSpec);
+			$prod_techimg = db_output($o->vTechPic);
+
+			$sol_prod = GetXFromYID("select cIsProduct from category where iCatID=$cat_id");
+			//---------
+
+			(!empty($o->vDoc))?$prod_doc = PRODUCT_DOC_PATH.db_output($o->vDoc): $prod_doc='#';
+
+			$disp_url = ($sol_prod=='N')?'product-disp.php?id='.$cat_id:'#';
+
+			$sol_name = db_output(GetXFRomYID("select vName from solutions where iSID=".$sol_id));
+			$cat_name = db_output(GetXFRomYID("select vName from category where iCatID=".$cat_id));
+			$cover = db_output(GetXFRomYID("select vCoverPic from category where iCatID=".$cat_id));
+			(!empty($o->vCoverPic))? $cover_img = CATEGORY_IMG_PATH.$cover : $cover_img= 'images/slider-3.jpg';
+
+		?>
+		<!--slider-->
+        <aside id="pial-hero" class="pial-banner">
+            <div class="flexslider flex-re">
+                <ul class="slides">
+                    <li style="background-image: url(<?php echo $cover_img; ?>);">
+                        <div class="overlay"></div>
+                        <div class="container">
+                            <div class="row">
+                                
+                                    <div class="slider-text-inner">
+                                        <h2 class="page-title" id="h"><?php echo $prod_name; ?></h2>
+                                    </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+		
+        <!--breadcrum-->
+        <div id="" class="pial-counters breadcrum">
+            <div class="overlay"></div>         
+            <div class="container">
+                <div class="row">
+                    <ul class="breadcrum-list">
+						<li><a href="index.php">Home</a></li>
+						<?php if($cat_id != 0) { ?>
+						<li><a href="<?php echo $disp_url; ?>"><?php echo $sol_name; ?></a></li>
+						<li><a href="<?php echo $disp_url; ?>"><?php echo $cat_name; ?></a></li>
+						<?php } echo '<li>'.$prod_name.'</li>'; ?>						
+						<?php //echo ($sol_prod=='N')?'<li>'.$prod_name.'</li>':''; ?>
+					</ul>
+                </div>
+            </div>
+        </div>
+		
+        <div id="pial-detail">
+            <div class="container">
+				<div class="row clear">
+					<div class="product-container">
+						<div class="product-imgs">
+							<div class="pic">
+								<div id="carousel" class="carousel slide" data-interval="0" data-ride="carousel">
+                    				<div class="carousel-inner">
+								<?php
+									echo ProductLargeImage($txtprodid);
+								?>
+                        	
+                    				</div>
+                				</div>
+
+                <div class="clearfix">
+                    <div id="thumbcarousel" class="carousel slide" data-interval="0" data-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="item active">
+                               <?php echo ProductThumbImage($txtprodid); ?>
+                            </div>
+                        </div>
+                        <!--<a class="left carousel-control" href="#thumbcarousel" role="button" data-slide="prev">
+                            <span class="glyphicon glyphicon-chevron-left"></span>
+                        </a>
+                        <a class="right carousel-control" href="#thumbcarousel" role="button" data-slide="next">
+                            <span class="glyphicon glyphicon-chevron-right"></span>
+                        </a>-->
+                    </div>
+                </div>
+							</div>
+						</div>
+						
+					
+						<div class="mob-tabs-box">
+							<h4><?php echo $prod_name; ?></h4>
+							<p><?php echo $prod_desc; ?></p>
+							
+							<?php  if(!empty($o->vDoc)){ ?>
+							<a href="<?php echo $prod_doc; ?>" class="btn btn-download"><i class="fa fa-download" aria-hidden="true"></i>&nbsp;&nbsp;&nbsp;DOWNLOAD BROCHURE</a>
+							<?php } ?>
+							<a href="" class="btn btn-primary">GET IN TOUCH</a>
+						</div>
+						<div class="product-descr">
+							<div class="hide-box">
+								<h4><?php echo $prod_name; ?></h4>
+								<p><?php echo $prod_desc; ?></p>
+								
+								<?php  if(!empty($o->vDoc)){ ?>
+								<a href="<?php echo $prod_doc; ?>" target="_blank" class="btn btn-download"><i class="fa fa-download" aria-hidden="true"></i>&nbsp;&nbsp;&nbsp;DOWNLOAD BROCHURE</a>
+								<?php } ?>
+								<a href="" class="btn btn-primary">GET IN TOUCH</a>
+							</div>
+							<div class="tabs-box">
+								<div class="tab-block" id = "tab-block">
+  
+								  <ul class="tab-mnu">
+								  	<?php 
+								  		echo ProductTabs($prod_attr, $prod_application,$prod_feat, $prod_spec, $prod_other, $prod_techspec, $prod_techimg);
+
+								  	?>
+									
+									
+								  </ul>
+								  
+								  <div class="tab-cont">
+									<?php 
+								  		echo ProductTabPane($prod_attr, $prod_application,$prod_feat, $prod_spec, $prod_other, $prod_techspec, $prod_techimg);
+								  	?>
+
+								  </div>
+
+								</div>
+
+							</div>
+						</div>
+						
+						
+					</div>
+				</div>
+			
+			
+			
+                <div class="row clear">
+					<div class="products-view">
+						<h4>Application Images</h4>
+						<?php 
+							echo ProductFooterImages($txtprodid);
+						?>
+						
+						
+						<div class="clearfix"></div>
+					</div>
+                </div>
+            </div>
+        </div>
+	</div>
+	<div class="gototop js-top">
+		<a href="#" class="js-gotop"><i class="icon-arrow-up"></i></a>
+	</div>
+	
+	
+	<?php include("_footer.php");?> 
+    <?php include("_footer-include.php");?>
+		<script>
+			$(document).ready(function(){
+			  
+			  var tabWrapper = $('#tab-block'),
+				  tabMnu = tabWrapper.find('.tab-mnu  li'),
+				  tabContent = tabWrapper.find('.tab-cont > .tab-pane');
+			  
+			  tabContent.not(':first-child').hide();
+			  
+			  tabMnu.each(function(i){
+				$(this).attr('data-tab','tab'+i);
+			  });
+			  tabContent.each(function(i){
+				$(this).attr('data-tab','tab'+i);
+			  });
+			  
+			  tabMnu.click(function(){
+				var tabData = $(this).data('tab');
+				tabWrapper.find(tabContent).hide();
+				tabWrapper.find(tabContent).filter('[data-tab='+tabData+']').show(); 
+			  });
+			  
+			  $('.tab-mnu > li').click(function(){
+				var before = $('.tab-mnu li.active');
+				before.removeClass('active');
+				$(this).addClass('active');
+			   });
+			   
+			   
+			   //slider mob touch 
+				$(".carousel").on("touchstart", function(event){
+						var xClick = event.originalEvent.touches[0].pageX;
+					$(this).one("touchmove", function(event){
+						var xMove = event.originalEvent.touches[0].pageX;
+						if( Math.floor(xClick - xMove) > 5 ){
+							$(this).carousel('next');
+						}
+						else if( Math.floor(xClick - xMove) < -5 ){
+							$(this).carousel('prev');
+						}
+					});
+					$(".carousel").on("touchend", function(){
+							$(this).off("touchmove");
+					});
+				});
+			  
+			});
+		</script>
+		<script type="text/javascript">
+			$(document).ready(function(){
+				$(".tab-mnu li").first('li').addClass('active');
+			});
+		</script>
+</body>
+</html>
+

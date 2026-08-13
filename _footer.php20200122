@@ -1,0 +1,77 @@
+<footer id="pial-footer" role="contentinfo">
+	<div class="overlay"></div>
+    <div class="container">
+        <div class="row row-pb-md">
+            <div class="col-md-4 pial-widget">
+                <h3>Head Office</h3>
+                <ul class="pial-footer-links">
+                    <li>Premier Irrigation Adritec Pvt Ltd.<br />
+                    17-1C, Alipore Road, Kolkata – 700027<br />West Bengal,India </li>
+                    <li><a href="tel://1234567920"><i class="icon-phone"></i> (033) 40121111,</a></li>
+                    
+                    <li><a href="mailto:info@yoursite.com"><i class="icon-mail"></i> sales@pial.in</a></li>
+                     
+                </ul>
+            </div>
+             <div class="col-md-2 pial-widget">
+                <h3>Micro Irrigation</h3>
+                <p>
+                    <ul class="pial-footer-links">
+                         
+                        <li><a href="#">Sprinkler Irrigation</a></li>
+                        <li><a href="#">Drip Irrigation</a></li>
+                        <li><a href="#">Crop Manual</a></li>
+                        <li><a href="#">Pipings</a></li>
+                        <li><a href="#">Contact us</a></li>
+                    </ul>
+                </p>
+            </div>
+            <div class="col-md-3 pial-widget">
+                <h3>Useful Links</h3>
+                <p>
+                    <ul class="pial-footer-links">
+                         <li><a href="#">About</a></li>
+                        <li><a href="#">Group Premier</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </p>
+            </div>
+            <div class="col-md-3 pial-widget">
+                <h3>Subscribe Newsletter</h3>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="name" class="sr-only">Name</label>
+                        <input type="name" class="form-control" id="name" placeholder="Name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email" class="sr-only">Email</label>
+                        <input type="email" class="form-control" id="email" placeholder="Email">
+                    </div>
+                     
+                    <div class="form-group">
+                        <input type="submit" id="btn-submit" class="btn btn-primary btn-send-message btn-md k-btn" value="SUBSCRIBE">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="copyright">
+        <div class="text-center">
+            <p>Copyright &copy;<?php echo date('Y');?> All rights reserved | Premier Irrigation Adritec</p>
+        </div>
+    </div>
+</footer>
+
+<?php if(!isset($_COOKIE[$cookie_name]) ){ ?>
+
+<div class="bck-clr">
+	<div class="container ">
+		<div class="cookies">
+			<p>PIAL uses cookies to give you the best experience on our website. We'll assume you're ok with this, but you can opt-out if you wish. &nbsp;&nbsp; <button class="btn-cookie">Accept</button>&nbsp; &nbsp; <a href="#"><u>Learn more</u></a> </p>
+		</div>
+	</div>
+</div>
+
+<?php } ?>

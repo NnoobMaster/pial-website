@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premier - New Identity</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: 'Montserrat', sans-serif;
+      overflow: hidden;
+    }
+
+    body {
+      color: #ffffff;
+      background: #000;
+    }
+
+    /* VIDEO BACKGROUND */
+    .video-background {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .video-background iframe {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100vw;
+      height: 56.25vw;
+      min-width: 177.77vh;
+      min-height: 100vh;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    /* OVERLAY */
+    .video-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 1;
+    }
+
+    /* CONTENT */
+    .wrapper {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .logo {
+      background: rgba(255,255,255,0.6);
+      padding: 10px 20px;
+      border-radius: 8px;
+      width: 500px;
+      max-width: 90%;
+      margin-bottom: 25px;
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    .tagline {
+      font-size: 42px;
+      font-weight: 800;
+      margin-bottom: 15px;
+      animation: fadeInUp 1s ease forwards;
+      animation-delay: 0.2s;
+      opacity: 0;
+    }
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 12px;
+      animation: fadeInUp 1s ease forwards;
+      animation-delay: 0.4s;
+      opacity: 0;
+    }
+
+    /* ANIMATED TEXT */
+    .animated-dev-text span {
+      display: inline-block;
+      font-size: 18px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 12px 26px;
+      border-radius: 999px;
+
+      background: linear-gradient(90deg, #4a5bbf, #2d3a73, #4a5bbf);
+      background-size: 200% auto;
+
+      color: #fff;
+      box-shadow: 0 0 20px rgba(74,91,191,0.5);
+
+      animation: 
+        shineMove 3s linear infinite,
+        floatText 3s ease-in-out infinite,
+        pulseGlow 2s ease-in-out infinite;
+    }
+
+    @keyframes shineMove {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    @keyframes floatText {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 10px rgba(74,91,191,0.4); }
+      50% { box-shadow: 0 0 30px rgba(74,91,191,0.8); }
+      100% { box-shadow: 0 0 10px rgba(74,91,191,0.4); }
+    }
+
+    .subtext {
+      margin-bottom: 20px;
+      animation: fadeInUp 1s ease forwards;
+      animation-delay: 0.6s;
+      opacity: 0;
+    }
+
+    .btn {
+      padding: 14px 36px;
+      background: linear-gradient(135deg, #2d3a73, #4a5bbf);
+      border-radius: 999px;
+      text-decoration: none;
+      color: white;
+      font-weight: 700;
+      animation: fadeInUp 1s ease forwards;
+      animation-delay: 0.8s;
+      opacity: 0;
+    }
+
+    /* SOUND BUTTON */
+    .sound-btn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: 0.3s;
+      animation: fadeInUp 1s ease forwards;
+      animation-delay: 1s;
+      opacity: 0;
+    }
+
+    .sound-btn:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="video-background">
+    <iframe 
+      id="ytPlayer"
+      src="https://www.youtube.com/embed/YXpOniOtsq0?enablejsapi=1&autoplay=1&mute=1&controls=0&loop=1&playlist=YXpOniOtsq0"
+      allow="autoplay">
+    </iframe>
+  </div>
+
+  <div class="video-overlay"></div>
+
+  <div class="wrapper">
+    <img src="logo.png" class="logo">
+
+    <div class="tagline">Helping life grow</div>
+
+    <h1>Welcome to our new identity</h1>
+
+    <div class="subtext animated-dev-text">
+      <span>The website is currently under development</span>
+    </div>
+
+    <a href="https://pial.in" class="btn">Explore</a>
+
+    <button id="soundToggle" class="sound-btn">🔊 Play Sound</button>
+  </div>
+
+  <!-- YOUTUBE API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <script>
+    let player;
+    let isMuted = true;
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('ytPlayer');
+    }
+
+    document.getElementById("soundToggle").addEventListener("click", function () {
+      if (!player) return;
+
+      if (isMuted) {
+        player.unMute();
+        this.textContent = "🔇 Mute Sound";
+      } else {
+        player.mute();
+        this.textContent = "🔊 Play Sound";
+      }
+
+      isMuted = !isMuted;
+    });
+  </script>
+
+</body>
+</html>

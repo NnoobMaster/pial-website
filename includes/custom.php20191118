@@ -1,0 +1,328 @@
+<?php 
+  function ChangeMode($table,$pk_field,$value)
+    {
+      $q = "select count(*) from ".$table." where ".$pk_field."=".$value;
+      $r = sql_query($q,"custom.05");
+
+      if(sql_num_rows($r))
+           list($str) = sql_fetch_row($r);
+
+        return $str;
+    }
+
+  function InsertProdSpec($txtpid)
+  {
+    $q = "select * from gen_spec where cStatus='A'";
+    $r = sql_query($q,"product_spec.293");
+
+    if(sql_num_rows($r))
+    {
+      for($i=0; $o = sql_fetch_object($r);$i++)
+      {
+      $chk = GetXFromYID("select count(*) from product_tech_spec where iProdID = $txtpid and vSpec ='$o->vSpecName'");
+        if($chk == 0)
+        {
+          $id = NextID("iPSpecID","product_tech_spec");
+          $rankid = GetMaxRank("product_tech_spec", "iProdID=$txtpid");
+          $q2 = "insert into product_tech_spec values($id, $txtpid, '$o->vSpecName', '', $rankid, 'A')";
+          $r2 = sql_query($q2, "product-spec.300");
+        }
+      }
+    }
+    }
+
+    function DeleteData($table, $pk_fld, $fld_val)
+    {
+      $q = "delete from ".$table." where ".$pk_fld."=".$fld_val;
+      $r = sql_query($q);
+    }
+
+    /*function GenerateMenuFromTable($pkfld, $title, $table)
+    {
+      $str ='';
+      //$query_arr = GetXArrFromYID("select iFID, vTitle from facilities where cStatus='A'",3);
+      $query_arr = GetXArrFromYID("select ".$pkfld.", ".$title." from ".$table." where cStatus='A'",3);
+      foreach ($query_arr as $key => $value) {
+        # code...
+        $url = GetUrlName($value);
+        $str .= '<li><a href="facilities.php#'.$url.'">'.$value.'</a></li>';
+      }
+
+      return $str;
+    }*/
+
+    function GetTableforView()
+    {
+      //$str = '<table class="table table-bordered"><tbody><tr><td><br></td><td><br></td><td><br></td><td><br></td><td><br></td></tr><tr><td><br></td><td><br></td><td><br></td><td><br></td><td><br></td></tr><tr><td><br></td><td><br></td><td><br></td><td><br></td><td><br></td></tr></tbody></table>';
+      $str = '<table class="table table-bordered"><tbody><tr><th></th><th></th><th></th><th></th></tr><tr><td></td><td></td><td></td><td></td></tr></tbody></table>';
+      return $str;
+    }
+
+    function GetSolutionsideMenu()
+    {
+        $sol_q = "select * from solutions where cStatus='A'";
+        $sol_r = sql_query($sol_q, "ERROR");
+        $i =0; $str='';
+        while($parent = sql_fetch_assoc($sol_r)) {
+          $i++; 
+          ($i==1)? $show='show': $show='';
+
+          $sol_name =  $parent['vName'];
+          $str .= '<button class="tab-btn b'.$i.' '.$show.'">'.$sol_name.'</button>';
+        }   
+
+    return $str;
+    }
+
+    function GetSolutionCategoryMenu()
+    {
+
+        $sol_q = "select * from solutions where cStatus='A'";
+        $sol_r = sql_query($sol_q, "ERROR");
+        $i = 0; $str ='';
+      while ($parent = sql_fetch_assoc($sol_r)) {
+        # code...
+        $i++; 
+          ($i==1)? $show='dshow': $show='';
+
+        $sol_id = $parent['iSID'];
+        $sol_name = db_output($parent['vName']);
+        $sol_desc = db_output($parent['vDesc']);
+        (!empty($parent['vPic']))? $sol_img = SOLUTION_IMG_PATH.$parent['vPic']: $sol_img = 'images/drip-m.jpg';
+        //echo $parent['vName'];
+
+//--------- display of image an solution content ;
+        $str .= '<div class="tab-content tb'.$i.' '.$show.' ">';
+        $str .= '<div class="sub-content">';
+        $str .= '<img src="'.$sol_img.'" class="menu-img"/>';
+        $str .= '<h3>'.$sol_name.'</h3>';
+        $str .= '<p>'.$sol_desc.'</p>';
+        $str .='</div>';
+        
+        $cat_q = "select * from category where cStatus='A' and iSID=".$sol_id;
+        $cat_r = sql_query($cat_q,"ERROR");
+
+//------------- display of categories
+          $str .= '<div class="sub-content"> ';
+          $str .= '<ul class="submenu">';
+          while ($child = sql_fetch_assoc($cat_r )) {
+            $txtcatid = $child['iCatID'];
+            $caturl = 'product-disp.php?id='.$txtcatid;
+
+            $str .= '<li><a href="'.$caturl.'">'.$child['vName'].'</a></li>';//category name and url;
+
+//------------- display of products 
+          $prod_q = "select * from product where cStatus='A' and iCatID=".$txtcatid;
+          $prod_r = sql_query($prod_q,"ERROR");
+
+          if(sql_num_rows($prod_r))
+          {
+              $str .= '<ul class="subprod">';
+            while ($prod = sql_fetch_assoc($prod_r)) {
+            $txtprodid = $prod['iProdID'];
+            $prod_url = 'product-detail.php?id='.$txtprodid;
+
+              $str .= '<li><a href="'.$prod_url.'">'.$prod['vName'].'</a></li>';//product name and url;
+            
+            }
+              
+              $str .='</ul>';
+          }
+            
+            
+          }
+          $str .= '</ul>';
+          $str .= '</div>';
+          $str .='</div>';
+      }
+      return $str;
+
+
+    }
+
+    function GetProductList($id)
+    {
+      $q = "select * from product where iCatID=".$id;
+      $r = sql_query($q, "ERROR");
+      $str = '';
+      for ($i=0; $o = sql_fetch_object($r) ; $i++) { 
+            
+            $x_id = $o->iProdID;
+            $x_name = db_output($o->vName);
+            $url = 'product-detail.php?id='.$x_id;
+
+            $str .= '<div class="col-md-4 col-xs-12 b">';
+            $str .= '<a href="'.$url.'"><div class="sp-blocks">';
+            $str .= '<p>'.$x_name.'</p>';
+            $str .= '</div></a>';
+            $str .= '</div>';
+
+      }
+
+      return $str; 
+        
+    }
+
+    function ProductTabs($prod_attr="",$prod_application="",$prod_feat="", $prod_spec="", $prod_other_spec="", $prod_tech_spec="",$prod_tech_pic="" )
+    {
+      $str ='';
+        if((strip_tags($prod_attr))!=='')
+        {
+          $str .='<li class = "active" >Attributes</li>';
+        }
+
+        if((strip_tags($prod_application))!=='')
+        {
+          $str .='<li>Applications</li>';
+        }
+
+        if((strip_tags($prod_feat))!=='')
+        {
+          $str .='<li>Key Features</li>';
+        }
+
+        if((strip_tags($prod_spec))!=='')
+        {
+          $str .='<li>Specifications</li>';
+        }
+
+        if((strip_tags($prod_other_spec))!=='')
+        {
+          $str .='<li>Other Specifications</li>';
+        }
+
+        if((strip_tags($prod_tech_spec))!=='' || $prod_tech_pic !== '')
+        {
+          $str .='<li>Technical Specifications</li>';
+        }
+    
+      return $str;
+    }
+
+    function ProductTabPane($prod_attr="",$prod_application="",$prod_feat="", $prod_spec="", $prod_other_spec="", $prod_tech_spec="",$prod_tech_pic="" )
+    {
+      $str ='';
+        if((strip_tags($prod_attr))!=='')
+        {
+          $str .= '<div class="tab-pane">'.$prod_attr.'</div>';
+        }
+
+        if((strip_tags($prod_application))!=='')
+        {
+          $str .= '<div class="tab-pane">'.$prod_application.'</div>';
+          
+        }
+
+        if((strip_tags($prod_feat))!=='')
+        {
+          $str .= '<div class="tab-pane">'.$prod_feat.'</div>';
+          
+        }
+
+        if((strip_tags($prod_spec))!=='')
+        {
+          $str .= '<div class="tab-pane">'.$prod_spec.'</div>';
+          
+        }
+
+        if((strip_tags($prod_other_spec))!=='')
+        {
+          $str .='<div class="tab-pane">'.$prod_other_spec.'</div>';
+        }
+
+        if((strip_tags($prod_tech_spec))!=='' || $prod_tech_pic !== '')
+        {
+          if((strip_tags($prod_tech_spec))!=='')
+            $str .='<div class="tab-pane">'.$prod_tech_spec.'</div>';
+          else
+            $str .='<div class="tab-pane"><img src='.TECH_IMG_PATH.$prod_tech_pic.'></div>';
+
+        }
+
+      return $str;
+    }
+
+    function ProductFooterImages($txtprodid)
+    {
+      $q = "select * from product_images where cType='FOOT' and iProdID=$txtprodid order by iRank";
+              $r = sql_query($q,'PROD_DETAIL.226');
+              $str ='';
+
+              for ($i=0; $o = sql_fetch_object($r) ; $i++) 
+              { 
+                $file_pic = db_output($o->vPic);
+                $title = db_output($o->vTitle);
+
+                $image = '<img src="images/no-image.png" alt="" />';
+                  if(IsExistFile($file_pic,PRODUCT_IMG_UPLOAD))
+                    $image = '<img src="'.PRODUCT_IMG_PATH.$file_pic.'" width="100%" />';
+
+              $str .= '<div class="product-list">';
+              $str .= '<a href="#">'.$image.'</a>';
+              $str .= '<a href="#"><p>'.$title.'</p></a></div>';
+              }
+
+              return $str;
+    }
+
+    function ProductLargeImage($txtprodid)
+    {
+      $q = "select * from product_images where cType='PROD' and iProdID=$txtprodid";
+      
+      $r = sql_query($q,'PROD_DETAIL.226');
+              $str ='';
+
+
+              for ($i=0; $o = sql_fetch_object($r) ; $i++) 
+              { 
+                if($i==0)
+                  $active ='active';
+                else
+                  $active ='';
+                
+                $file_pic = db_output($o->vPic);
+                $title = db_output($o->vTitle);
+
+                $image = '<img src="images/no-image.png" alt="" />';
+                  if(IsExistFile($file_pic,PRODUCT_IMG_UPLOAD))
+                    $image = '<img src="'.PRODUCT_IMG_PATH.$file_pic.'"/>';
+
+                    $str .='<div class="item '.$active.'">';
+                      $str .= $image;
+                    $str .= '</div>';
+            
+              }
+              return $str;
+    }
+
+    function ProductThumbImage($txtprodid)
+    {
+      $q = "select * from product_images where cType='PROD' and iProdID=$txtprodid";
+      
+      $r = sql_query($q,'PROD_DETAIL.226');
+              $str ='';
+
+
+              for ($i=0; $o = sql_fetch_object($r) ; $i++) 
+              { 
+                if($i==1)
+                  $active ='active';
+                else
+                  $active ='';
+                
+                $file_pic = db_output($o->vPic);
+                $title = db_output($o->vTitle);
+
+                $image = '<img src="images/no-image.png" alt="" />';
+                  if(IsExistFile($file_pic,PRODUCT_IMG_UPLOAD))
+                    $image = '<img src="'.PRODUCT_IMG_PATH.$file_pic.'"/>';
+
+                    $str .='<div data-target="#carousel" data-slide-to="'.$i.'" class="thumb">';
+                      $str .= $image;
+                    $str .= '</div>';
+            
+              }
+              return $str;
+    }
+
+?>

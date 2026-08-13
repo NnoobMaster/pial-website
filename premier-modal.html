@@ -1,0 +1,344 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+
+<style>
+  .modal-overlay *, .modal-overlay *::before, .modal-overlay *::after { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+  }
+
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 10, 28, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    padding: 16px;
+    animation: fadeIn .45s ease forwards;
+  }
+  @keyframes fadeIn { from { opacity:0 } to { opacity:1 } }
+
+  .pm-box {
+    background: #fff;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 660px;
+    max-height: 92vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+    box-shadow: 0 32px 80px rgba(0,0,0,.55);
+    animation: popIn .55s cubic-bezier(.22,1,.36,1) forwards;
+    scrollbar-width: thin;
+    scrollbar-color: #c0cfe8 transparent;
+  }
+  .pm-box::-webkit-scrollbar { width: 4px; }
+  .pm-box::-webkit-scrollbar-thumb { background: #c0cfe8; border-radius: 4px; }
+
+  @keyframes popIn {
+    from { opacity:0; transform: translateY(36px) scale(.97) }
+    to   { opacity:1; transform: translateY(0) scale(1) }
+  }
+
+  .pm-stripe {
+    height: 5px;
+    background: linear-gradient(90deg, #0d2166 0%, #2a5bbf 55%, #5b9bd5 100%);
+  }
+
+  .pm-header {
+    background: #0c1d5e;
+    padding: clamp(28px, 5vw, 44px) clamp(20px, 6vw, 48px) clamp(24px, 4vw, 36px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(91,155,213,.14);
+    pointer-events: none;
+  }
+  .ripple-1 { width: 260px; height: 260px; top: -90px; right: -80px; }
+  .ripple-2 { width: 180px; height: 180px; top: -50px; right: -40px; }
+  .ripple-3 { width: 100px; height: 100px; top: -10px; right: 0px; }
+
+  .pm-close {
+    position: absolute;
+    top: 14px; right: 14px;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.14);
+    color: #a0bcd8;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s, color .2s;
+    z-index: 2;
+  }
+  .pm-close:hover { background: rgba(255,255,255,.18); color: #fff; }
+
+  .pm-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(91,155,213,.14);
+    border: 1px solid rgba(91,155,213,.28);
+    border-radius: 100px;
+    padding: 5px 13px;
+    margin-bottom: 18px;
+  }
+  .badge-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #5b9bd5;
+    animation: pulse 2s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; transform:scale(1) }
+    50%      { opacity:.45; transform:scale(.75) }
+  }
+  .pm-badge span {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: #7ab6dc;
+  }
+
+  .header-eyebrow {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(10px, 2vw, 12px);
+    font-weight: 400;
+    color: #6fa3cc;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 5.5vw, 36px);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.15;
+  }
+  .header-title em { color: #5b9bd5; font-style: normal; }
+
+  .pm-body {
+    padding: clamp(24px, 5vw, 40px) clamp(20px, 6vw, 48px) clamp(28px, 5vw, 44px);
+  }
+
+  .logo-row {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: clamp(20px, 4vw, 28px);
+    padding-bottom: clamp(20px, 4vw, 28px);
+    border-bottom: 1px solid #e4ecf7;
+}
+.logo-row img {
+    height: clamp(80px, 18vw, 130px);
+    width: auto;
+    max-width: 400px;
+    object-fit: contain;
+}
+.logo-tagline {
+    font-family:  arial;
+    font-size: clamp(15px, 3vw, 20px);
+    font-weight: 700;
+    color: #0c1d5e;
+    letter-spacing: 0.08em;
+    text-align: center;
+    margin: 0;
+}
+  .formerly {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #f0f5fb;
+    border-left: 3px solid #2a5bbf;
+    border-radius: 0 10px 10px 0;
+    padding: clamp(10px, 2vw, 14px) clamp(14px, 3vw, 18px);
+    margin: clamp(14px, 3vw, 20px) 0 clamp(20px, 4vw, 26px);
+}
+
+  .formerly-icon { font-size: 15px; flex-shrink: 0; margin-top: 2px; }
+  .formerly p {
+    font-size: clamp(12px, 2.2vw, 13.5px);
+    color: #4a5a7c;
+    line-height: 1.6;
+    text-align: center;
+    width: 100%;
+}  .formerly strong { color: #0c1d5e; }
+
+  .tagline-box {
+    background: linear-gradient(135deg, #0c1d5e 0%, #1a3a8f 100%);
+    border-radius: 14px;
+    padding: clamp(16px, 3.5vw, 22px) clamp(16px, 4vw, 24px);
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 3vw, 18px);
+    margin-bottom: clamp(22px, 4vw, 30px);
+  }
+  .tagline-icon { font-size: clamp(22px, 5vw, 28px); flex-shrink: 0; }
+  .tagline-box p {
+    font-size: clamp(13px, 2.5vw, 15px);
+    color: #d8e8f8;
+    line-height: 1.55;
+  }
+  .tagline-box strong { color: #fff; }
+
+  .pm-footer {
+    display: flex;
+    justify-content: center;
+  }
+  .btn-primary-modal {
+    padding: clamp(12px, 2vw, 15px) clamp(40px, 8vw, 60px);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(13px, 2.3vw, 15px);
+    font-weight: 500;
+    cursor: pointer;
+    background: #0c1d5e;
+    color: #fff;
+    border: none;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+
+
+	.pm-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+.btn-youtube {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: clamp(12px, 2vw, 15px) clamp(30px, 6vw, 50px);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(13px, 2.3vw, 15px);
+    font-weight: 500;
+    background: #FF0000;
+    color: #fff;
+    text-decoration: none;
+    transition: all .2s;
+    white-space: nowrap;
+}
+.btn-youtube:hover {
+    background: #cc0000;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(255,0,0,.32);
+    color: #fff;
+    text-decoration: none;
+}
+
+
+
+
+
+
+
+  .btn-primary-modal:hover {
+    background: #1a3a8f;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(12,29,94,.32);
+  }
+
+  .modal-footnote {
+    font-size: clamp(10px, 1.8vw, 11px);
+    color: #b0bcd0;
+    text-align: center;
+    margin-top: 14px;
+  }
+
+  @media (max-width: 420px) {
+    .btn-primary-modal { width: 100%; }
+    .pm-box { border-radius: 16px; }
+  }
+</style>
+
+<div class="modal-overlay" id="overlay">
+  <div class="pm-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+    <div class="pm-stripe"></div>
+
+    <div class="pm-header">
+      <div class="ripple ripple-1"></div>
+      <div class="ripple ripple-2"></div>
+      <div class="ripple ripple-3"></div>
+
+      <button class="pm-close" onclick="closeModal()" aria-label="Close">&times;</button>
+
+      <div class="pm-badge">
+        <div class="badge-dot"></div>
+        <span>Official Announcement</span>
+      </div>
+
+      <p class="header-eyebrow">A new chapter begins</p>
+      <h1 class="header-title" id="modalTitle">
+        Introducing Our<br><em>New Identity</em>
+      </h1>
+    </div>
+
+    <div class="pm-body">
+
+      <div class="logo-row">
+    	<img src="images/NEW_LOGO.png" alt="Premier Irrigation Technologies Logo" />
+    	<p class="logo-tagline">Helping Life Grow</p>
+	</div>
+
+      <p class="body-text">
+        We are proud to unveil our refreshed identity - a name that better reflects our growth, innovation, and commitment to advancing water management technology across India and beyond.
+      </p>
+
+      <div class="formerly">
+    	<span class="formerly-icon"><i class="fa-solid fa-file-lines"></i></span>
+    	<p>
+        	<strong>Premier Irrigation Technologies Private Limited</strong><br>
+        	(Formerly known as Premier Irrigation Adritec Private Limited)
+    	</p>
+	</div>
+
+      <div class="tagline-box">
+        <p><strong>Stay tuned for our revamped website,</strong> launching soon! Same trusted service, bold new vision.</p>
+      </div>
+
+      <div class="pm-footer">
+    		<a class="btn-youtube" href="https://youtu.be/YXpOniOtsq0" target="_blank">
+        	<i class="fa-brands fa-youtube"></i> Join Us Today on YouTube
+    		</a>
+    		<button class="btn-primary-modal" onclick="closeModal()">Continue</button>
+	</div>	
+
+      
+    </div>
+  </div>
+</div>
+
+<script>
+  function closeModal() {
+    var o = document.getElementById('overlay');
+    o.style.transition = 'opacity .3s ease';
+    o.style.opacity = '0';
+    setTimeout(function(){ o.style.display = 'none'; }, 300);
+  }
+  document.getElementById('overlay').addEventListener('click', function(e){
+    if (e.target === this) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closeModal();
+  });
+</script>

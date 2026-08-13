@@ -1,0 +1,14 @@
+error_log
+*.log
+*.gz
+
+.env
+.env.*
+!.env.example
+
+.DS_Store
+Thumbs.db
+
+images/CBMS Video.mp4
+*.mp4
+*.zip

@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: 
+Sitemap: https://pial.in/sitemap.xml

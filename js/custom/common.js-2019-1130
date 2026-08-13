@@ -1,0 +1,369 @@
+function ChangeRank(mode, fld, fld_val)
+{
+	var str = "";
+
+	if(fld != "" && fld_val != "")
+		str = "&fld=" + fld + "&fld_val=" + fld_val;
+
+	var file = "rank-update.php?mode="+mode+str;
+	win = window.open(file,'ChangeRank','width=900,height=600,scrollbars=1,resizable=1');
+	WindowPosition(900,600,win);
+}
+function validate_email(email_txt) // validates a string as a email id
+{
+	var emailReg = "^[\\w-_\.]*[\\w-_\.]\@([\\w].+)\.[\\w]$";
+	var regex = new RegExp(emailReg);
+	return regex.test(email_txt);
+}
+function GeneratePass(temp,rand)
+{
+	var pattern = new Array('4321','3214','2143','1432','4231','2314','3142','1423','4123','1234','2341','3412','4132','1324','3241','2413');
+
+	 var ranvar    = Math.round(Math.random() * 15);
+	 var mypattern = pattern[ranvar];
+	 
+	 var temparr   = new Array();
+	 
+	 temparr[1] = temp.substr(0,8);
+	 temparr[2] = temp.substr(8,8);
+	 temparr[3] = temp.substr(16,8);
+	 temparr[4] = temp.substr(24,8);
+	 
+	 passwordstr = rand+temparr[mypattern.substr(0,1)]+rand+temparr[mypattern.substr(1,1)]+rand+temparr[mypattern.substr(2,1)]+rand+temparr[mypattern.substr(3,1)]+mypattern;
+	 
+	 return passwordstr;
+}
+
+function ConvertFromYMDtoDMY(ymd_date)
+{
+	var dt_arr = ymd_date.split('-');
+	var dmy_date = dt_arr[2] + "-" + dt_arr[1] + "-" + dt_arr[0];
+	return dmy_date;
+}
+
+function ConvertFromDMYtoYMD(dmy_date)
+{
+	var dt_arr = dmy_date.split('-');
+	var ymd_date = dt_arr[2] + "-" + dt_arr[1] + "-" + dt_arr[0];
+	return ymd_date;
+}
+function GetDateAsUTC(ymd_date)
+{
+	var dt_arr = ymd_date.split('-');
+	var y = parseInt(dt_arr[0]*1);
+	var m = parseInt(dt_arr[1]*1)-1;
+	var d = parseInt(dt_arr[2])*1;
+	return Date.UTC(y, m, d);
+}
+
+function prevMonth(ymd_date, i)
+{
+	i = Math.abs(parseInt(i));
+	var dt_arr = ymd_date.split('-');
+	var y = parseInt(dt_arr[0]*1);
+	var m = parseInt(dt_arr[1]*1)-1;
+	var d = parseInt(dt_arr[2])*1;
+		
+	var dt = new Date(y, m, d);
+	dt.setMonth(m-1);
+
+	if(dt.getMonth() != m-i && (dt.getMonth() != 11 || (m == 11 && dt.getDate() == 1)))
+		dt.setDate(0);
+		
+	y = dt.getFullYear();
+	m = str_pad(parseInt(dt.getMonth()+1), 2);
+	d = str_pad(dt.getDate(), 2);
+	
+	return y+'-'+m+'-'+d;
+}
+
+function nextMonth(ymd_date, i)
+{
+	var dt_arr = ymd_date.split('-');
+	var y = parseInt(dt_arr[0]*1);
+	var m = parseInt(dt_arr[1]*1)-1;
+	var d = parseInt(dt_arr[2])*1;
+		
+	var dt = new Date(y, m, d);
+	dt.setMonth(m+i);
+	
+	if(dt.getMonth() != m+1 && dt.getMonth() != 0)
+		dt.setDate(0);
+		
+	y = dt.getFullYear();
+	m = str_pad(parseInt(dt.getMonth()+1), 2);
+	d = str_pad(dt.getDate(), 2);
+	
+	return y+'-'+m+'-'+d;
+}
+
+function str_trim(str) // strips of leading and following whitespaces from a string
+{	
+	if(str.length > 0)
+		while(str.charAt(0)==' ')
+			str = str.substr(1);
+		
+	if(str.length > 0)
+		while(str.charAt((str.length - 1))==' ')
+			str = str.substring(0, str.length-1);
+	
+	return str;
+}
+
+function str_pad(number, length) 
+{
+    var str = '' + number;
+    while (str.length < length) {
+        str = '0' + str;
+    }
+
+    return str;
+}
+
+function ClearID(txt, id)
+{
+	if(str_trim(txt)=='')
+		document.getElementById(id).value='0';
+}
+
+function CheckNum(obj) // validates a form ctrl for an integer
+{
+	regExpr = new RegExp(/^\d*$/);
+
+	if(str_trim(obj.value)=="" || !regExpr.test(obj.value))
+		obj.value="0";		
+}
+
+function CheckRealNum(obj) // validates a form ctrl for a real number
+{
+	regExpr=new RegExp(/^-?\d*(\.\d*)?$/);
+	
+	if(str_trim(obj.value)=="" || !regExpr.test(obj.value) || isNaN(obj.value) || obj.value < 0)
+		obj.value="0";		
+}
+
+// NAVIGATION BASED
+function AddAnother(frm)
+{ 
+	if(Validate(frm))
+	{
+		frm.add_mode.value = "Y";
+		frm.submit();
+	}
+	else
+		frm.add_mode.value = "N";
+}
+
+function GoToPage(page)
+{
+	window.document.location.href=page;
+}
+
+function ConfirmDelete(txt, page)
+{
+	var msg = "You Are About To Delete this " + txt + "! Continue?";
+
+	if(confirm(msg))
+		window.document.location.href=page;
+}
+
+function RemoveRow(tr_id)
+{
+	var tr_obj = document.getElementById(tr_id);
+	if(tr_obj) tr_obj.parentNode.removeChild(tr_obj);
+}
+
+function NotifyThis(text, mode)
+{
+	var mode_str = 'msgalert';
+	
+	if(mode == 'success') mode_str = 'msgsuccess';
+	else if(mode == 'error') mode_str = 'msgerror';
+	else if(mode == 'info') mode_str = 'msginfo';
+	
+	text = str_trim(text);
+	return (text!='')? '<div class="notification '+mode_str+'"><a class="close"></a><p>'+text+'</p></div>': '';
+}
+
+function SetCode(x_name, mode, len)
+{
+	var x_code = '';
+	x_name = str_trim(x_name);
+	
+	if(!mode || mode=='undefined')
+		mode = 'A';
+	
+	len = (!len || len=='undefined')? 3: parseInt(len);
+
+	if(mode=='B') // acronym
+	{
+		var arr = x_name.split(' ');
+		for(var i=0; (i < arr.length && i < len); i++)
+			x_code += arr[i].substr(0,1);
+	}
+	else 
+	{
+		var x_name_len = x_name.length;
+	
+		if(x_name_len > 0)
+			x_code = (x_name_len > len)? x_name.substr(0, len): x_name;
+	}
+
+	document.getElementById('txtcode').value = x_code.toUpperCase();
+	document.getElementById('txtcode').focus();
+}
+function ArrayIndex(arr, str)
+{
+	var ret_val = -1;
+	var arr_len = 0;
+
+	arr_len = arr.length;
+
+	if(arr_len > 0)
+	{
+		for(var i=0; i < arr_len; i++)
+		{			
+			if(str_trim(arr[i]," ") == str)
+			{
+				ret_val = i;
+				break;
+			}
+		}
+	}
+
+	return ret_val;
+}
+
+function inArray(srch_txt, arr)
+{	
+	for(var i=arr.length-1; i>=0; i--)
+	{
+		if(str_trim(arr[i]," ") == srch_txt)
+			return true;
+	}
+	
+	return false;
+}
+function setChecked(obj)
+{
+//	alert('1');
+	var frm = obj.form;	
+	var id = obj.value;
+//	alert('2');
+	
+	var chk = obj.checked;
+//	alert('3');
+	
+//	alert(frm + ' || ' + id );
+	if(!frm || !id)
+		return false;
+//	alert('4');
+	
+	frm.multi_ids.value = str_trim(frm.multi_ids.value);
+//	alert('5');
+
+	if(chk) // adding
+	{
+//	alert('6');
+		if(frm.multi_ids.value=='')
+		{
+			frm.multi_ids.value = id + ",";	
+		}
+		else
+		{
+			var id_arr = frm.multi_ids.value.split(",");
+			var flag = inArray(id, id_arr);
+
+			if(!flag)
+			{	
+				frm.multi_ids.value += " " + id + ",";
+			}
+		}
+	}
+	else // removing
+	{ 
+//	alert('7');
+		if(frm.multi_ids.value!='')
+		{
+			var id_arr = frm.multi_ids.value.split(",");
+			var id_len = id_arr.length;
+			var rmv_index = ArrayIndex(id_arr, id);
+			
+			if(rmv_index > -1)
+			{
+				for(var i=rmv_index; i < id_arr.length; i++)
+				{
+					if(i != (id_arr.length - 1)) // not the last element in the array
+					{
+						id_arr[i] = id_arr[i+1];
+					}
+				}
+
+				id_arr.length = (id_len - 1); // pop off the last array item
+			}
+			
+			frm.multi_ids.value = id_arr.join(",");
+		}
+	}
+//	alert('8');
+}
+
+function checkAll(frm)
+{
+	var elem_arr = frm.elements;
+	var elem_len = elem_arr.length;
+
+	for(var i=0; i<elem_len; i++)
+	{
+		if(elem_arr[i].type=='checkbox' && elem_arr[i].name=='c[]')
+		{
+			elem_arr[i].checked = true;
+			setChecked(elem_arr[i]);
+		}	
+	}
+	//document.getElementById('check').style.display="none";
+	//document.getElementById('uncheck').style.display="inline";
+}
+function uncheckAll(frm)
+{
+	var elem_arr = frm.elements;
+	var elem_len = elem_arr.length;
+
+	for(var i=0; i<elem_len; i++)
+	{
+		if(elem_arr[i].type=='checkbox' && elem_arr[i].name=='c[]')
+		{
+			elem_arr[i].checked = false;
+			setChecked(elem_arr[i]);
+		}	
+	}
+	//document.getElementById('uncheck').style.display="none";
+	//document.getElementById('check').style.display="inline";
+}
+function Activate(frm)
+{
+	if(document.getElementById('multi_ids').value=="")
+		alert('please select a record to be activated');
+	else
+	{
+		var msg = "You Are About To Activate All Completed Articles. Do You Wish To Continue?";
+		if(confirm(msg))
+		{
+			document.getElementById('mode').value='ACT';
+			frm.submit();
+		}
+	}
+}
+
+
+function GetRadioValue(rd_obj)
+{
+	for(var xi=0; xi < rd_obj.length; xi++)
+	{
+		if(rd_obj[xi].checked)
+			return rd_obj[xi].value;
+	}
+
+	return false;
+}
+

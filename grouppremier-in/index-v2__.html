@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premier - New Identity</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        overflow-x: hidden;
+
+        /* Animated Background */
+        background: linear-gradient(270deg, #ffffff, #dfe6ff, #ffffff);
+        background-size: 600% 600%;
+        animation: gradientMove 6s ease infinite;
+
+        color: #2d3a73;
+    }
+
+    /* Glow Effects */
+    body::before,
+    body::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(120px);
+        z-index: 0;
+    }
+
+    body::before {
+        width: 500px;
+        height: 500px;
+        background: rgba(45, 58, 115, 0.15);
+        top: -150px;
+        left: -150px;
+        animation: float 8s ease-in-out infinite alternate;
+    }
+
+    body::after {
+        width: 400px;
+        height: 400px;
+        background: rgba(45, 58, 115, 0.12);
+        bottom: -150px;
+        right: -150px;
+        animation: float 10s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    @keyframes float {
+        from { transform: translate(0, 0); }
+        to { transform: translate(60px, 40px); }
+    }
+
+    .container {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        z-index: 1;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    /* BIGGER + RESPONSIVE LOGO */
+    .logo {
+        margin-top: 40px;
+        width: 300px;
+        max-width: 60%;
+    }
+
+    .content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        max-width: 700px;
+    }
+
+    h1 {
+        font-size: 44px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .tagline {
+        font-size: 18px;
+        margin-bottom: 20px;
+    }
+
+    .divider {
+        width: 50px;
+        height: 2px;
+        background: #2d3a73;
+        margin: 15px 0 25px;
+    }
+
+    .subtext {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 35px;
+    }
+
+    .btn {
+        padding: 12px 32px;
+        font-size: 15px;
+        border-radius: 8px;
+        border: 2px solid #2d3a73;
+        background: transparent;
+        color: #2d3a73;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+        background: #2d3a73;
+        color: #fff;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    footer {
+        font-size: 12px;
+        color: #aaa;
+        margin-top: 20px;
+    }
+
+    /* 📱 MOBILE RESPONSIVE */
+    @media (max-width: 768px) {
+        .logo {
+            width: 250px;
+        }
+
+        h1 {
+            font-size: 32px;
+        }
+
+        .tagline {
+            font-size: 16px;
+        }
+
+        .subtext {
+            font-size: 13px;
+        }
+
+        .btn {
+            padding: 10px 26px;
+            font-size: 14px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .logo {
+            width: 200px;
+        }
+
+        h1 {
+            font-size: 26px;
+        }
+
+        .tagline {
+            font-size: 15px;
+        }
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Logo -->
+    <img src="logo.png" class="logo" alt="Premier Logo">
+
+    <!-- Content -->
+    <div class="content">
+        <h1>Welcome to our new identity</h1>
+
+        <div class="tagline">Helping life grow</div>
+
+        <div class="divider"></div>
+
+        <div class="subtext">
+            The website is currently under development
+        </div>
+
+        <a href="https://pial.in" class="btn">Explore</a>
+    </div>
+
+    <footer>© 2026 Premier</footer>
+
+</div>
+
+</body>
+</html>
